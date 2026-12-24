@@ -207,7 +207,7 @@ $("otype").onchange = () => { $("addrBox").style.display = $("otype").value === 
 
 function fb(img) { const d = document.createElement("div"); d.className = "dph"; d.textContent = img.dataset.e; img.replaceWith(d); }
 const hero = new Image();
-hero.onload = () => { const pl = document.querySelector(".plate"); pl.style.backgroundImage = "url('" + HERO_IMG + "')"; pl.textContent = ""; };
+hero.onload = () => { const pl = document.querySelector(".plate"); pl.style.backgroundImage = "url('" + HERO_IMG + "')"; pl.textContent = ""; pl.style.backgroundSize = "cover"; pl.style.backgroundPosition = "center"; };
 hero.src = HERO_IMG;
 
 function renderTabs() {
@@ -240,7 +240,7 @@ function renderCart() {
   $("bTotal").textContent = naira(total);
   $("bCount").textContent = "· " + count + (count === 1 ? " item" : " items");
 }
-function open(text) { window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank"); }
+function sendWA(text) { window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank"); }
 
 $("sendOrder").onclick = () => {
   const rows = MENU.filter(m => cart[m.id]);
@@ -255,7 +255,7 @@ $("sendOrder").onclick = () => {
   t += "\nTotal: " + naira(total) + "\nName: " + name + "\nPhone: " + phone + "\nType: " + type;
   if (type === "Delivery") t += "\nAddress: " + addr;
   if ($("onote").value.trim()) t += "\nNotes: " + $("onote").value.trim();
-  open(t);
+  sendWA(t);
 };
 $("sendBook").onclick = () => {
   const name = $("rname").value.trim(), phone = $("rphone").value.trim(), date = $("rdate").value, time = $("rtime").value, guests = $("rguests").value;
@@ -263,7 +263,7 @@ $("sendBook").onclick = () => {
   $("rerr").textContent = "";
   let t = "Hello " + RESTAURANT + ", I would like to book a table:\n\nName: " + name + "\nPhone: " + phone + "\nDate: " + date + "\nTime: " + time + "\nGuests: " + guests;
   if ($("rnote").value.trim()) t += "\nRequest: " + $("rnote").value.trim();
-  open(t);
+  sendWA(t);
 };
 
 renderTabs(); renderMenu(); renderCart();
