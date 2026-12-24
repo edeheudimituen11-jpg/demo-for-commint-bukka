@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commint Bukka Surulere | Order Food and Book a Table</title>
+<meta name="description" content="Commint Bukka in Surulere, Lagos. Hot Nigerian meals, easy online ordering and table reservations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pepper:#c2410c;--deep:#3a1c0d;--cream:#fff6e8;--bg:#fffcf7;--leaf:#2f7d3a;--sun:#f4b63f;--ink:#2b1a10;--muted:#6f5d52;--line:#ecdfcc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 'Nunito Sans',Arial,sans-serif;overflow-x:hidden;padding-bottom:70px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3{font-family:'Outfit',Arial,sans-serif;line-height:1.12;margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.demo{background:var(--deep);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,252,247,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Outfit',sans-serif;text-decoration:none;color:var(--pepper)}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--pepper);color:#fff;display:grid;place-items:center;font-style:normal}
+nav{display:flex;gap:24px;align-items:center;font-weight:600;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--pepper)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font:600 16px 'Outfit',sans-serif;text-decoration:none;background:var(--pepper);color:#fff;border:2px solid var(--pepper);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.wa{background:#1faa59;border-color:#1faa59;width:100%;font-size:17px;padding:15px}
+.menu{display:none;border:2px solid var(--line);background:#fff;border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.hero{background:linear-gradient(150deg,var(--deep),#6b2d12);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero h1{font-size:clamp(38px,6.4vw,62px);margin-bottom:16px}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:19px;opacity:.92;max-width:46ch;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.plate{background-size:cover;background-position:center;aspect-ratio:1;max-width:380px;width:100%;margin-left:auto;border-radius:50%;background:radial-gradient(circle,#ffe9c7 0 58%,var(--sun) 59% 62%,#fff3df 63%);display:grid;place-items:center;font-size:120px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.facts{background:var(--cream);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:18px;padding-bottom:18px}
+.facts div{text-align:center;font:600 15px 'Outfit',sans-serif;color:var(--pepper)}
+section{padding:68px 0}
+.head{text-align:center;max-width:600px;margin:0 auto 32px}
+.head h2{font-size:clamp(30px,5vw,44px);color:var(--pepper);margin-bottom:10px}
+.head p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.tab{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 20px;font:600 15px 'Outfit',sans-serif;cursor:pointer}
+.tab.on{background:var(--pepper);border-color:var(--pepper);color:#fff}
+.dishes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.dish{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.dimg,.dph{width:100%;height:170px;display:block}
+.dimg{object-fit:cover;background:var(--cream)}
+.dph{display:grid;place-items:center;font-size:64px;background:linear-gradient(135deg,#ffe9c7,#ffd2a0)}
+.dbody{padding:16px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex:1}
+.dish h3{font-size:20px;color:var(--deep);margin-bottom:2px}
+.dish p{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.45}
+.dish b{font:700 18px 'Outfit',sans-serif;color:var(--leaf)}
+.qty{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--pepper);background:#fff;color:var(--pepper);font-size:20px;font-weight:700;cursor:pointer}
+.qty button.add{width:auto;border-radius:999px;padding:0 18px;font:600 15px 'Outfit',sans-serif;background:var(--pepper);color:#fff}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.alt-bg{background:var(--cream)}
+.box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;max-width:640px;margin:0 auto}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;font:700 22px 'Outfit',sans-serif;padding:14px 0;color:var(--pepper)}
+.empty{color:var(--muted);text-align:center;padding:10px 0 16px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--pepper);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b42318;font-weight:700;margin:10px 0 0;min-height:1.4em}
+.note{font-size:14px;color:var(--muted);text-align:center;margin:10px 0 0}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));max-width:860px;margin:0 auto}
+.info div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.info small{display:block;color:var(--muted);font-size:14px}
+.info a{font:600 19px 'Outfit',sans-serif;text-decoration:none;color:var(--deep)}
+footer{background:var(--deep);color:#ead9c8;text-align:center;padding:24px 0;font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--deep);color:#fff;display:none;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px}
+.bar.show{display:flex}
+.bar b{font:700 18px 'Outfit',sans-serif}
+.bar a{background:var(--sun);color:var(--deep);font:700 15px 'Outfit',sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none}
+@media(max-width:760px){
+.menu{display:block}
+nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);align-items:stretch}
+nav.open{display:flex}
+nav a{padding:16px 20px;border-top:1px solid var(--line)}
+.hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:44px}
+.plate{margin:0 auto;max-width:230px;font-size:80px}
+.facts .wrap{grid-template-columns:1fr 1fr}
+.two{grid-template-columns:1fr}
+.dishes{grid-template-columns:1fr}
+section{padding:50px 0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Demo website for Commint Bukka Surulere. Sample menu, prices and contact details.</div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><i>C</i>Commint Bukka</a>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  <nav id="nav"><a href="#menu-sec">Menu</a><a href="#order">Your order</a><a href="#book">Reservations</a><a href="#contact">Contact</a><a class="btn" href="#order">Order now</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Proper Lagos food, <span>hot and ready.</span></h1>
+    <p>Commint Bukka in Surulere serves home-style Nigerian meals made fresh every day. Order online or book a table in under a minute.</p>
+    <div class="btns"><a class="btn" href="#menu-sec" style="background:var(--sun);border-color:var(--sun);color:var(--deep)">See the menu</a><a class="btn alt" href="#book">Book a table</a></div>
+  </div>
+  <div class="plate">🍛</div>
+</div></div>
+
+<div class="facts"><div class="wrap">
+  <div>Cooked fresh daily</div><div>Pickup and delivery</div><div>Tables for groups</div><div>Order on WhatsApp</div>
+</div></div>
+
+<section id="menu-sec"><div class="wrap">
+  <div class="head"><h2>Our menu</h2><p>Tap Add on anything you like. Your order builds below, then you send it to us on WhatsApp.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="dishes" id="dishes"></div>
+</div></section>
+
+<section class="alt-bg" id="order"><div class="wrap">
+  <div class="head"><h2>Your order</h2><p>Check your items, add your details and send.</p></div>
+  <div class="box">
+    <div id="cart"></div>
+    <label for="oname">Your name</label><input id="oname" autocomplete="name">
+    <label for="ophone">Phone number</label><input id="ophone" type="tel" autocomplete="tel">
+    <label for="otype">Pickup or delivery</label>
+    <select id="otype"><option>Pickup</option><option>Delivery</option></select>
+    <div id="addrBox" style="display:none"><label for="oaddr">Delivery address</label><input id="oaddr" autocomplete="street-address"></div>
+    <label for="onote">Notes (optional)</label><textarea id="onote" rows="2" placeholder="Less pepper, extra plantain..."></textarea>
+    <div class="err" id="oerr"></div>
+    <button class="btn wa" id="sendOrder" type="button">Send order on WhatsApp</button>
+    <p class="note">We confirm your order and the delivery fee on WhatsApp.</p>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div class="head"><h2>Book a table</h2><p>Planning a birthday, office lunch or family meal? Reserve your spot.</p></div>
+  <div class="box">
+    <label for="rname">Your name</label><input id="rname" autocomplete="name">
+    <label for="rphone">Phone number</label><input id="rphone" type="tel" autocomplete="tel">
+    <div class="two">
+      <div><label for="rdate">Date</label><input id="rdate" type="date"></div>
+      <div><label for="rtime">Time</label><input id="rtime" type="time" value="13:00"></div>
+    </div>
+    <label for="rguests">Number of guests</label><input id="rguests" type="number" min="1" max="60" value="2">
+    <label for="rnote">Occasion or request (optional)</label><textarea id="rnote" rows="2"></textarea>
+    <div class="err" id="rerr"></div>
+    <button class="btn wa" id="sendBook" type="button">Request reservation on WhatsApp</button>
+    <p class="note">We reply on WhatsApp to confirm your table.</p>
+  </div>
+</div></section>
+
+<section class="alt-bg" id="contact"><div class="wrap">
+  <div class="head"><h2>Find us</h2><p>Come hungry. We are easy to reach.</p></div>
+  <div class="info">
+    <div><small>Address</small>Your street, Surulere, Lagos</div>
+    <div><small>Phone</small><a href="tel:08000000000">0800 000 0000</a></div>
+    <div><small>WhatsApp</small><a id="waLink" href="#" target="_blank" rel="noopener">Chat with us</a></div>
+    <div><small>Opening hours</small>Mon to Sat, 10am to 9pm<br>Sun, 12pm to 8pm</div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Commint Bukka Surulere. All rights reserved.</div></footer>
+<div class="bar" id="bar"><span><b id="bTotal"></b> <span id="bCount"></span></span><a href="#order">View order</a></div>
+
+<script>
+/* ===== CHANGE THESE FOR THE REAL RESTAURANT ===== */
+const WHATSAPP = "234XXXXXXXXXX"; // country code first, no + or spaces
+const RESTAURANT = "Commint Bukka";
+const HERO_IMG = "images/hero.jpg"; // main photo at the top of the page
+const MENU = [
+  {id:1,cat:"Rice",name:"Party Jollof Rice",desc:"Smoky jollof with fried plantain and coleslaw.",price:3000,img:"images/jollof-rice.jpg",emoji:"🍛"},
+  {id:2,cat:"Rice",name:"Fried Rice",desc:"Veggie fried rice served with chicken.",price:3500,img:"images/fried-rice.jpg",emoji:"🍚"},
+  {id:3,cat:"Rice",name:"Ofada Rice and Ayamase",desc:"Local rice with spicy green pepper stew.",price:4000,img:"images/ofada-rice.jpg",emoji:"🍲"},
+  {id:4,cat:"Soups and Swallow",name:"Amala, Ewedu and Gbegiri",desc:"Served with your choice of meat.",price:3500,img:"images/amala.jpg",emoji:"🥣"},
+  {id:5,cat:"Soups and Swallow",name:"Pounded Yam and Egusi",desc:"Rich melon soup with assorted meat.",price:4500,img:"images/pounded-yam-egusi.jpg",emoji:"🍲"},
+  {id:6,cat:"Soups and Swallow",name:"Goat Meat Pepper Soup",desc:"Hot, peppery and full of flavour.",price:3500,img:"images/pepper-soup.jpg",emoji:"🍜"},
+  {id:7,cat:"Grills and Sides",name:"Grilled Chicken",desc:"Spiced and grilled to order.",price:3000,img:"images/grilled-chicken.jpg",emoji:"🍗"},
+  {id:8,cat:"Grills and Sides",name:"Peppered Fish",desc:"Whole fish in house pepper sauce.",price:4000,img:"images/peppered-fish.jpg",emoji:"🐟"},
+  {id:9,cat:"Grills and Sides",name:"Moi Moi",desc:"Soft steamed bean pudding.",price:800,img:"images/moi-moi.jpg",emoji:"🫘"},
+  {id:10,cat:"Grills and Sides",name:"Fried Plantain",desc:"Sweet, golden and hot.",price:700,img:"images/plantain.jpg",emoji:"🍌"},
+  {id:11,cat:"Drinks",name:"Zobo",desc:"Chilled hibiscus drink, 50cl.",price:700,img:"images/zobo.jpg",emoji:"🥤"},
+  {id:12,cat:"Drinks",name:"Chapman",desc:"Fruity and fizzy, 50cl.",price:1500,img:"images/chapman.jpg",emoji:"🍹"},
+  {id:13,cat:"Drinks",name:"Bottled Water",desc:"75cl.",price:300,img:"images/water.jpg",emoji:"💧"}
+];
+/* ================================================= */
+
+const $ = id => document.getElementById(id);
+const naira = n => "₦" + n.toLocaleString();
+const cart = {};
+let activeCat = "All";
+const cats = ["All", ...new Set(MENU.map(m => m.cat))];
+
+$("yr").textContent = new Date().getFullYear();
+$("rdate").min = new Date().toISOString().split("T")[0];
+$("waLink").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello " + RESTAURANT + ", I have a question.");
+const nav = $("nav");
+$("menu").onclick = () => nav.classList.toggle("open");
+nav.querySelectorAll("a").forEach(a => a.onclick = () => nav.classList.remove("open"));
+$("otype").onchange = () => { $("addrBox").style.display = $("otype").value === "Delivery" ? "block" : "none"; };
+
+function fb(img) { const d = document.createElement("div"); d.className = "dph"; d.textContent = img.dataset.e; img.replaceWith(d); }
+const hero = new Image();
+hero.onload = () => { const pl = document.querySelector(".plate"); pl.style.backgroundImage = "url('" + HERO_IMG + "')"; pl.textContent = ""; };
+hero.src = HERO_IMG;
+
+function renderTabs() {
+  $("tabs").innerHTML = cats.map(c => `<button class="tab ${c === activeCat ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { activeCat = b.dataset.c; renderTabs(); renderMenu(); });
+}
+function renderMenu() {
+  const items = MENU.filter(m => activeCat === "All" || m.cat === activeCat);
+  $("dishes").innerHTML = items.map(m => {
+    const q = cart[m.id] || 0;
+    const ctl = q ? `<button data-a="minus" data-id="${m.id}" aria-label="Remove one">−</button><span>${q}</span><button data-a="plus" data-id="${m.id}" aria-label="Add one">+</button>` : `<button class="add" data-a="plus" data-id="${m.id}">Add</button>`;
+    const pic = `<img class="dimg" src="${m.img}" alt="${m.name}" loading="lazy" data-e="${m.emoji}" onerror="fb(this)">`;
+    return `<div class="dish">${pic}<div class="dbody"><div><h3>${m.name}</h3><p>${m.desc}</p><b>${naira(m.price)}</b></div><div class="qty">${ctl}</div></div></div>`;
+  }).join("");
+  $("dishes").querySelectorAll("button").forEach(b => b.onclick = () => change(+b.dataset.id, b.dataset.a === "plus" ? 1 : -1));
+}
+function change(id, d) {
+  cart[id] = Math.max(0, (cart[id] || 0) + d);
+  if (!cart[id]) delete cart[id];
+  renderMenu(); renderCart();
+}
+function renderCart() {
+  const rows = MENU.filter(m => cart[m.id]);
+  const total = rows.reduce((s, m) => s + m.price * cart[m.id], 0);
+  const count = rows.reduce((s, m) => s + cart[m.id], 0);
+  $("cart").innerHTML = rows.length
+    ? rows.map(m => `<div class="line"><span>${cart[m.id]} × ${m.name}</span><span>${naira(m.price * cart[m.id])}</span></div>`).join("") + `<div class="total"><span>Total</span><span>${naira(total)}</span></div>`
+    : `<p class="empty">Your order is empty. Choose something from the menu above.</p>`;
+  $("bar").classList.toggle("show", count > 0);
+  $("bTotal").textContent = naira(total);
+  $("bCount").textContent = "· " + count + (count === 1 ? " item" : " items");
+}
+function open(text) { window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank"); }
+
+$("sendOrder").onclick = () => {
+  const rows = MENU.filter(m => cart[m.id]);
+  const name = $("oname").value.trim(), phone = $("ophone").value.trim(), type = $("otype").value, addr = $("oaddr").value.trim();
+  if (!rows.length) return $("oerr").textContent = "Please add at least one item from the menu.";
+  if (!name || !phone) return $("oerr").textContent = "Please enter your name and phone number.";
+  if (type === "Delivery" && !addr) return $("oerr").textContent = "Please enter your delivery address.";
+  $("oerr").textContent = "";
+  const total = rows.reduce((s, m) => s + m.price * cart[m.id], 0);
+  let t = "Hello " + RESTAURANT + ", I would like to place an order:\n\n";
+  rows.forEach(m => t += "- " + cart[m.id] + " x " + m.name + " (" + naira(m.price * cart[m.id]) + ")\n");
+  t += "\nTotal: " + naira(total) + "\nName: " + name + "\nPhone: " + phone + "\nType: " + type;
+  if (type === "Delivery") t += "\nAddress: " + addr;
+  if ($("onote").value.trim()) t += "\nNotes: " + $("onote").value.trim();
+  open(t);
+};
+$("sendBook").onclick = () => {
+  const name = $("rname").value.trim(), phone = $("rphone").value.trim(), date = $("rdate").value, time = $("rtime").value, guests = $("rguests").value;
+  if (!name || !phone || !date || !time || !guests) return $("rerr").textContent = "Please fill in your name, phone, date, time and number of guests.";
+  $("rerr").textContent = "";
+  let t = "Hello " + RESTAURANT + ", I would like to book a table:\n\nName: " + name + "\nPhone: " + phone + "\nDate: " + date + "\nTime: " + time + "\nGuests: " + guests;
+  if ($("rnote").value.trim()) t += "\nRequest: " + $("rnote").value.trim();
+  open(t);
+};
+
+renderTabs(); renderMenu(); renderCart();
+</script>
+</body>
+</html>
